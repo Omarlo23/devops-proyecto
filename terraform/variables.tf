@@ -1,7 +1,13 @@
+
 variable "location" {
   description = "Azure region"
   type        = string
   default     = "eastus"
+}
+
+variable "subscription_id" {
+  description = "Azure Subscription ID"
+  type        = string
 }
 
 variable "environment" {
@@ -20,9 +26,4 @@ variable "vm_size" {
   description = "Virtual machine size for AKS"
   type        = string
   default     = "Standard_D2s_v5"
-}
-
-variable "subscription_id" {
-  description = "Azure Subscription ID"
-  type        = string
 }
