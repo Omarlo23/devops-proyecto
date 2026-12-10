@@ -1,17 +1,13 @@
-
 name: Terraform
 
 on:
   push:
     branches:
-      - main
       - master
-      - final
   pull_request:
     branches:
-      - main
       - master
-      - final
+      
 
 permissions:
   contents: read
@@ -33,6 +29,11 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
+      - name: Obtener Subscription ID
+        shell: bash
+        run: |
+          echo "TF_VAR_subscription_id=$(az account show --query id -o tsv)" >> "$GITHUB_ENV"
+
       - name: Terraform Init
         working-directory: terraform
         run: terraform init -input=false
@@ -43,6 +44,4 @@ jobs:
 
       - name: Terraform Plan
         working-directory: terraform
-        run: terraform plan -input=false
-        env:
-          TF_VAR_subscription_id: ${{ fromJson(secrets.AZURE_CREDENTIALS).subscriptionId }}
+        run: terraform plan -input=false -no-color
